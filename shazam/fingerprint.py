@@ -34,7 +34,10 @@ PEAK_NEIGHBORHOOD_SIZE = 10
 
 # Any spectrogram bin below this amplitude is ignored. Raising this threshold
 # reduces false positives from noise at the cost of missing quieter peaks.
-MIN_AMPLITUDE = 10.0
+# Audio is processed as normalised float32 in [-1, 1]. With scipy's default
+# spectrum scaling the peak STFT magnitude for a unit-amplitude sine is ~0.5,
+# so the threshold is calibrated accordingly rather than for raw int16 levels.
+MIN_AMPLITUDE = 0.01
 
 # ---------------------------------------------------------------------------
 # Fingerprint pairing ("fanout")
