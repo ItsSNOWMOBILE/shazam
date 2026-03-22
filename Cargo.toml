@@ -1,0 +1,21 @@
+[package]
+name = "shazam"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "shazam"
+path = "src/main.rs"
+
+[dev-dependencies]
+hound = "3"
+
+[dependencies]
+hound       = "3"
+rustfft     = "6"
+rusqlite    = { version = "0.31", features = ["bundled"] }
+sha1        = "0.10"
+hex         = "0.4"
+clap        = { version = "4", features = ["derive"] }
+anyhow      = "1"
+rayon       = "1"
